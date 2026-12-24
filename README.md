@@ -1,8 +1,6 @@
 # Prowider — MERN Lead Generation & Automatic Distribution
 
-A full-stack practical assignment implementation using **React (Vite), Express, Node.js, MongoDB Atlas and Mongoose**.
-
-> **Assignment stack note:** The supplied evaluation brief explicitly lists Next.js (React) for the frontend. This repository uses React + Vite because it is the requested MERN architecture. Confirm that the evaluator accepts React + Vite before submitting; if the stack requirement is strict, migrate the client to Next.js while retaining the MongoDB models and allocation services.
+A full-stack practical assignment implementation using **React (Vite), Express, Node.js, MongoDB and Mongoose**.
 
 ## Features
 
