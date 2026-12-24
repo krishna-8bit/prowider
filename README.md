@@ -231,36 +231,3 @@ This is a two-service deployment because it is a Vite + Express MERN app:
 
 **Security note:** Vite environment variables are embedded in the browser bundle. The test token is therefore visible to anyone who can inspect the deployed client. For a public evaluation demo, use a temporary low-privilege token and rotate it after evaluation. For production, replace this design with authenticated admin sessions or server-side access controls; do not ship a reusable secret in a public frontend bundle.
 
-## Known scope limits / before production
-
-- The assignment asks for a working live demo; deployment credentials and hosting access must be supplied by the project owner. This repository is prepared for deployment but is not already deployed.
-- The common provider dashboard is an evaluation view, not a real provider-authenticated dashboard.
-- The payment workflow is a webhook simulation, not a real payment gateway checkout.
-- The test-tool token is a demo protection mechanism, not a replacement for user authentication and role-based access control.
-- For a production system, add provider authentication, authorization, request rate limiting, structured logging, monitoring, background job processing, retention policies and automated integration tests.
-
-## GitHub submission checklist
-
-- [ ] Confirm whether React + Vite is accepted instead of the brief's stated Next.js frontend.
-- [ ] Deploy the API and frontend.
-- [ ] Configure production environment variables and Atlas network access.
-- [ ] Run the seed script against the deployed database.
-- [ ] Test duplicate submission for the same mobile/service and allowed submission for another service.
-- [ ] Generate 10 and 20 simultaneous leads; inspect quotas and pending allocations.
-- [ ] Deactivate a mandatory provider and confirm the new lead remains pending.
-- [ ] Test successful, failed, duplicate and invalid-signature webhook events.
-- [ ] Generate a notification failure and retry it.
-- [ ] Restart the API and verify services, providers, cursors, leads and assignments persist.
-
-## Suggested acceptance test sequence
-
-1. Open `/request-service`, submit a Service 1 enquiry and check that Provider 1 plus two rotating providers received it.
-2. Submit the same mobile number and Service 1 again; expect HTTP 409. Submit the same mobile number for Service 2; expect it to be accepted.
-3. Open `/dashboard`; wait for the newly assigned leads to appear without refreshing the page.
-4. In `/test-tools`, deactivate Provider 1, generate a Service 1 lead and confirm it is saved as pending with the mandatory-provider reason. Reactivate Provider 1 and retry the allocation.
-5. Generate 10 and then 20 concurrent leads. Inspect quota usage; no provider should exceed 10 for the current quota month. Where a mandatory provider runs out of quota, the affected lead should remain pending.
-6. Create a pending subscription payment, simulate a successful webhook, and verify the provider becomes active with monthly usage reset to zero.
-7. Send a duplicate webhook delivery and confirm it appears as `duplicate` in event history without another quota reset. Try an invalid signature and confirm it is rejected.
-8. Simulate a failed payment and confirm the provider does not become active from that event.
-9. Generate a lead with a simulated notification failure, then retry the failed notification. The assignment count should remain unchanged.
-10. Restart the API and verify the seeded providers, leads, assignments and allocation cursors are still present.
